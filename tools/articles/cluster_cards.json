@@ -80,6 +80,22 @@
   "pub": "2026-11-16"
  },
  {
+  "url": "ressources/passeport-talent-depuis-etranger",
+  "cl": "passeport-talent",
+  "clname": "Passeport Talent",
+  "role": "satellite",
+  "h1": "Visa Passeport Talent depuis l’étranger : quelles étapes avant et après l’arrivée en France ?",
+  "desc": "Découvrez comment demander un Passeport Talent depuis l’étranger : visa long séjour, documents, France-Visas, délais, arrivée en France et démarches à suivre.",
+  "img": [
+   "passeport-talent-demande-depuis-etranger-dossier.webp",
+   1400,
+   928,
+   "Personne préparant son dossier de visa Passeport Talent depuis l'étranger, ordinateur portable et carnet de notes"
+  ],
+  "mins": 8,
+  "pub": "2026-12-08"
+ },
+ {
   "url": "ressources/visa-vacances-travail-france",
   "cl": "vvt",
   "clname": "Visa vacances-travail",

@@ -33,7 +33,8 @@ def p_html(p):
     return re.sub(r"\s+", " ", h).strip()
 
 def is_list(p):
-    return (p._p.pPr is not None and p._p.pPr.numPr is not None) or p.text.strip().startswith("- ")
+    return (p._p.pPr is not None and p._p.pPr.numPr is not None) or p.text.strip().startswith("- ") \
+        or p.style.name.startswith(("List Bullet", "List Number"))
 
 STOP = re.compile(r"^(NOTES DE V[ÉE]RIFICATION|Notes de vérification|NOTAS|Éléments multim|ÉLÉMENTS MULTIM)", re.I)
 META_KEYS = {"TITRE SEO": "title", "SEO TITLE": "title", "META DESCRIPTION": "desc", "SLUG": "slug",
@@ -97,6 +98,8 @@ def parse(path, start_marker=None):
         if m:
             add({"t": "h" + m.group(1), "h": esc(m.group(2))}); mode = "body"; continue
         if style in ("Heading 2", "Heading 3"):
+            if re.match(r"^(RÉFÉRENCES|REFERENCES|SOURCES)", txt.strip().upper()):
+                mode = "refs"; add({"t": "refs", "items": []}); continue
             if txt.strip().upper() == "FAQ":
                 mode = "faq"; add({"t": "faq", "qa": []}); continue
             add({"t": "h" + style[-1], "h": p_html(p)}); mode = "body"; continue
@@ -130,6 +133,7 @@ def parse(path, start_marker=None):
         if mode == "refs":
             urls = re.findall(r"https?://\S+", txt)
             label = re.sub(r"https?://\S+", "", re.sub(r"^-\s*", "", txt)).strip(" .")
+            label = re.sub(r"\s*URL exacte à confirmer avant publication\.?", "", label, flags=re.I).strip(" .")
             if not urls and p.hyperlinks:
                 urls = [h.address for h in p.hyperlinks if h.address]
             if urls and not label and blocks[-1]["items"] and not blocks[-1]["items"][-1][1]:
@@ -137,6 +141,8 @@ def parse(path, start_marker=None):
             elif label:
                 blocks[-1]["items"].append([esc(label.rstrip(".")), urls[0].rstrip(".") if urls else ""])
             continue
+        if re.match(r"^À retenir\s*\n", txt):  # recuadro escrito como "À retenir" + salto de linea + texto
+            add({"t": "box", "title": "À retenir", "h": "<p>%s</p>" % re.sub(r"^(<strong>)?À retenir\s*(</strong>)?\s*:?\s*", "", p_html(p))}); continue
         if is_list(p):
             h = re.sub(r"^-\s*", "", p_html(p))
             if blocks and blocks[-1]["t"] == "ul":
@@ -185,6 +191,7 @@ DOCS = [
  ("Embaucher un salarie etranger/Satellite 2.docx", None),
  ("Passeport Talent/PILIER Brief Guide visa Talent 2026.docx", "TITRE SEO"),
  ("Passeport Talent/Article satellite 2 Passeport-Talent-salarie-qualifie-ou-Carte-Bleue-Europeenne-2026.docx", None),
+ ("Passeport Talent/Article satellite 3 Passeport Talent depuis etranger 2026.docx", None),
  ("vvt/Pilar.docx", None),
  ("vvt/satelite 1.docx", None),
  ("vvt/Satellite 2.docx", None),

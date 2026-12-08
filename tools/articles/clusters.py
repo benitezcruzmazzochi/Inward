@@ -26,6 +26,7 @@ IMG = {
  "signature-documents-autorisation-de-travail": (1400, 934, "Signature de documents de travail sur une table de réunion"),
  "visa-pvt-voyage": (800, 1066, "Voyageuse avec son sac à dos regardant le paysage"),
  "visa-pvt-sacre-coeur-montmartre": (800, 1066, "Rue de Montmartre avec le Sacré-Cœur au fond"),
+ "passeport-talent-demande-depuis-etranger-dossier": (1400, 928, "Personne préparant son dossier de visa Passeport Talent depuis l'étranger, ordinateur portable et carnet de notes"),
  "consultante-inward-entretien-salarie-etranger": (1400, 933, "Consultante INWARD en entretien avec un salarié étranger autour d'une table"),
 }
 # Categorias del blog (definidas por la clienta, 26/11/2026). Son distintas de
@@ -45,6 +46,7 @@ CAT_DE = {  # url del articulo -> categorias (separadas por espacio)
  "cout-pour-recruter-un-salarie-etranger": "embaucher",
  "ressources/visa-talent-france-conditions-demarches": "travail",
  "ressources/passeport-talent-salarie-qualifie-carte-bleue-europeenne": "travail",
+ "ressources/passeport-talent-depuis-etranger": "travail",
  "ressources/visa-vacances-travail-france": "tourisme",
  "comment-faire-un-chengement-de-statut-apres-un-visa-vvt": "travail",
  "embaucher-salarie-vvt": "embaucher",
@@ -57,6 +59,7 @@ ARTS = [
  ("Embaucher un salarie etranger/Satellite 2.docx", "embaucher", "satellite", "cout-pour-recruter-un-salarie-etranger", "collegues-echange-ordinateur-bureau", "2023-08-31"),
  ("Passeport Talent/PILIER Brief Guide visa Talent 2026.docx", "passeport-talent", "pilier", "ressources/visa-talent-france-conditions-demarches", "visa-passeport-talent-chercheurs-laboratoire", "2026-10-21"),
  ("Passeport Talent/Article satellite 2 Passeport-Talent-salarie-qualifie-ou-Carte-Bleue-Europeenne-2026.docx", "passeport-talent", "satellite", "ressources/passeport-talent-salarie-qualifie-carte-bleue-europeenne", "signature-documents-autorisation-de-travail", "2026-11-16"),
+ ("Passeport Talent/Article satellite 3 Passeport Talent depuis etranger 2026.docx", "passeport-talent", "satellite", "ressources/passeport-talent-depuis-etranger", "passeport-talent-demande-depuis-etranger-dossier", "2026-12-08"),
  ("vvt/Pilar.docx", "vvt", "pilier", "ressources/visa-vacances-travail-france", "visa-pvt-voyage", "2026-11-25"),
  ("vvt/satelite 1.docx", "vvt", "satellite", "comment-faire-un-chengement-de-statut-apres-un-visa-vvt", "visa-pvt-sacre-coeur-montmartre", "2023-12-14"),
  ("vvt/Satellite 2.docx", "vvt", "satellite", "embaucher-salarie-vvt", "consultante-inward-entretien-salarie-etranger", "2023-12-14"),
