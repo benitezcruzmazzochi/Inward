@@ -666,7 +666,7 @@
   </url>
   <url>
     <loc>https://www.inwardpro.com/ressources/visa-talent-france-conditions-demarches/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.inwardpro.com/ressources/visa-talent-france-conditions-demarches/"/>
@@ -674,11 +674,19 @@
   </url>
   <url>
     <loc>https://www.inwardpro.com/ressources/passeport-talent-salarie-qualifie-carte-bleue-europeenne/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.inwardpro.com/ressources/passeport-talent-salarie-qualifie-carte-bleue-europeenne/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.inwardpro.com/ressources/passeport-talent-salarie-qualifie-carte-bleue-europeenne/"/>
+  </url>
+  <url>
+    <loc>https://www.inwardpro.com/ressources/passeport-talent-depuis-etranger/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.inwardpro.com/ressources/passeport-talent-depuis-etranger/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.inwardpro.com/ressources/passeport-talent-depuis-etranger/"/>
   </url>
   <url>
     <loc>https://www.inwardpro.com/ressources/visa-vacances-travail-france/</loc>
