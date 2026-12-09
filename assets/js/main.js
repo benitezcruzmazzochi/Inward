@@ -928,7 +928,7 @@
       boton.disabled = true;
       msgBox.hidden = true;
       var datos = {
-        nom: val("nom"), mail: val("mail"), societe: val("societe"),
+        nom: val("nom"), mail: val("mail"), tel: val("tel"), societe: val("societe"),
         dem: val("dem"), canal: val("canal"), msg: val("msg"),
         rgpd: !!(form.querySelector("#rgpd") || {}).checked, news: !!(form.querySelector("#news") || {}).checked,
         profil: form.dataset.profil, site: (form.querySelector("#site") || {}).value || "",

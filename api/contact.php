@@ -60,6 +60,7 @@ function champ(array $in, string $k, int $max): string
 
 $nom     = champ($in, 'nom', 120);
 $mail    = champ($in, 'mail', 160);
+$tel     = champ($in, 'tel', 40);
 $profil  = champ($in, 'profil', 20) === 'entreprise' ? 'Entreprise' : 'Particulier';
 $societe = champ($in, 'societe', 160);
 $dem     = champ($in, 'dem', 120);
@@ -69,7 +70,7 @@ $page    = champ($in, 'page', 200);
 $rgpd    = !empty($in['rgpd']);
 $news    = !empty($in['news']);
 
-if ($nom === '' || !filter_var($mail, FILTER_VALIDATE_EMAIL) || !$rgpd) {
+if ($nom === '' || $tel === '' || !filter_var($mail, FILTER_VALIDATE_EMAIL) || !$rgpd) {
     fin(422, ['ok' => false, 'error' => 'champs']);
 }
 /* Pas de retour à la ligne dans ce qui va dans les en-têtes. */
@@ -79,6 +80,7 @@ $sujet = 'Nouvelle demande de contact : ' . $nomEntete . ' (' . $profil . ')';
 $corps = "Nouvelle demande reçue depuis le site INWARD.\n\n"
     . "Nom et prénom : $nom\n"
     . "Email : $mail\n"
+    . "Téléphone : $tel\n"
     . "Profil : $profil\n"
     . ($profil === 'Entreprise' ? "Entreprise : $societe\n" : '')
     . "Démarche : $dem\n"
