@@ -599,12 +599,15 @@
     <div class="rv">
       <p class="label">Contact</p>
       <h2>Parlons de votre dossier</h2>
-      <p class="lead">Quelques questions pour cerner votre situation, ou réservez directement un appel avec la personne qui suivra votre dossier.</p>
+      <!-- La llamada (Calendly) es solo para empresas: con el perfil Particulier
+           main.js esconde el enlace y cambia la entradilla. -->
+      <p class="lead" data-only="entreprise">Quelques questions pour cerner votre situation, ou réservez directement un appel avec la personne qui suivra votre dossier.</p>
+      <p class="lead" data-only="particulier" hidden>Quelques questions pour cerner votre situation, et nous revenons vers vous.</p>
       <!-- Sin direccion: el despacho no tiene sede publica. Dos telefonos y un
            mail, los tres a confirmar por la clienta. -->
       <ul class="ct-list">
         <li><svg class="ct-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.2" width="18" height="13.6" rx="2.4"/><path d="M3.6 6.6l8.4 6.2 8.4-6.2"/></svg><span class="ct-k">Email</span><span class="ct-v"><a href="mailto:info@inwardpro.com">info@inwardpro.com</a></span></li>
-        <li><svg class="ct-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.4"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span class="ct-k">Appel</span><span class="ct-v"><a href="https://calendly.com/inwardimmigration/15min" target="_blank" rel="noopener">Réserver un appel gratuit de 15 minutes, avec un expert en immigration <span class="arw">&rsaquo;</span></a></span></li>
+        <li data-only="entreprise"><svg class="ct-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.4"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span class="ct-k">Appel</span><span class="ct-v"><a href="https://calendly.com/inwardimmigration/15min" target="_blank" rel="noopener">Réserver un appel gratuit de 15 minutes, avec un expert en immigration <span class="arw">&rsaquo;</span></a></span></li>
       </ul>
     </div>
 
@@ -753,6 +756,6 @@
 
 <script src="../../assets/js/consent.js?v=b19385ab" defer></script>
 <script src="../../assets/vendor/tarteaucitron/tarteaucitron.min.js" defer></script>
-<script src="../../assets/js/main.js?v=50806541" defer></script>
+<script src="../../assets/js/main.js?v=b1abf8c6" defer></script>
 </body>
 </html>

@@ -875,7 +875,9 @@
 
     function setProfil(p) {
       form.dataset.profil = p;
-      form.querySelectorAll('[data-only]').forEach(function (el) {
+      /* Toda la seccion, no solo el formulario: el enlace a la llamada y la
+         entradilla de la columna izquierda tambien dependen del perfil. */
+      (form.closest("#contact") || form).querySelectorAll('[data-only]').forEach(function (el) {
         var on = el.getAttribute("data-only") === p;
         el.hidden = !on;
         var f = el.querySelector("input,select,textarea");
