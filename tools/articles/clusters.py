@@ -4,7 +4,8 @@ Cada cluster = un articulo pilar + satelites. Lee clusters.json (generado por
 parse_clusters.py desde los .docx) y escribe:
   - cada articulo (los que reescriben un articulo viejo van en SU URL de
     siempre, en la raiz; los nuevos en /ressources/<slug>/), solo en frances;
-  - la pagina /ressources/ (categorias = clusters) y las 3 tarjetas de la home.
+  - la pagina /ressources/ (categorias = clusters) y las 3 tarjetas de la home
+    (los 3 articulos mas recientes).
 """
 import sys, os, json, re, html, datetime, shutil
 sys.path.insert(0, 'tools')
@@ -255,12 +256,10 @@ s = re.sub(r'\n      \{ "@type": "ListItem", "position": 1, "url": "https://www\
 s = s.replace("<!-- Articulos migrados del sitio anterior (URL en la raiz). Generado con tools/articles. -->", "<!-- Articulos por cluster tematico. Generado con tools/articles/clusters.py. -->")
 open(p, "w", encoding="utf-8").write(s)
 
-# home: los 3 pilares
+# home, "Derniers articles": los 3 mas recientes
 p = "index.html"; s = open(p, encoding="utf-8").read()
 a0 = s.index('    <div class="arts">')
 arts = list(re.finditer(r'      <article class="art.*?</article>\n', s[a0:], re.S))
-HOME = ["embaucher", "passeport-talent", "vvt"]  # la rejilla de la home es de 3
-piliers = [c for c in cards if c["role"] == "pilier" and c["cl"] in HOME]
-s = s[:a0 + arts[0].start()] + "\n".join(card(c, i, "", cats=False) for i, c in enumerate(piliers)) + "\n" + s[a0 + arts[-1].end():]
+s = s[:a0 + arts[0].start()] + "\n".join(card(c, i, "", cats=False) for i, c in enumerate(by_date[:3])) + "\n" + s[a0 + arts[-1].end():]
 open(p, "w", encoding="utf-8").write(s)
 print(len(cards), "articulos;", [c["url"] for c in cards])
