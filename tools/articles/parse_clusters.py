@@ -224,6 +224,7 @@ DOCS = [
  ("Passeport Talent/PILIER Brief Guide visa Talent 2026.docx", "TITRE SEO"),
  ("Passeport Talent/Article satellite 2 Passeport-Talent-salarie-qualifie-ou-Carte-Bleue-Europeenne-2026.docx", None),
  ("Passeport Talent/Article satellite 3 Passeport Talent depuis etranger 2026.docx", None),
+ ("Passeport Talent/Article satellite 1 Salaire Passeport Talent 2026.docx", None, True),
  ("vvt/Pilar.docx", None),
  ("vvt/satelite 1.docx", None),
  ("vvt/Satellite 2.docx", None),

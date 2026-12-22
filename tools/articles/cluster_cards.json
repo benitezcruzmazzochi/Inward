@@ -96,6 +96,22 @@
   "pub": "2026-12-08"
  },
  {
+  "url": "ressources/salaire-passeport-talent-2026",
+  "cl": "passeport-talent",
+  "clname": "Passeport Talent",
+  "role": "satellite",
+  "h1": "Quel salaire faut-il pour obtenir un Passeport Talent en 2026 ?",
+  "desc": "Quel salaire faut-il pour un Passeport Talent en 2026 ? Découvrez les seuils de salaire brut, la Carte Bleue Européenne et les conditions à vérifier.",
+  "img": [
+   "personne-remplit-documents-bureau.webp",
+   1400,
+   934,
+   "Personne remplissant des documents à son bureau, stylo à la main"
+  ],
+  "mins": 9,
+  "pub": "2026-12-22"
+ },
+ {
   "url": "ressources/visa-vacances-travail-france",
   "cl": "vvt",
   "clname": "Visa vacances-travail",
