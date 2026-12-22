@@ -142,5 +142,21 @@
   ],
   "mins": 8,
   "pub": "2023-12-14"
+ },
+ {
+  "url": "ressources/visa-salarie-france-conditions-etapes-delais",
+  "cl": "visa-salarie",
+  "clname": "Visa salarié",
+  "role": "pilier",
+  "h1": "Comment obtenir un visa salarié en France ? Conditions, étapes et délais",
+  "desc": "Comment obtenir un visa salarié en France ? Découvrez les conditions, l’autorisation de travail, les documents, les étapes France-Visas et les délais.",
+  "img": [
+   "professionnelle-recoit-document-bureau.webp",
+   1400,
+   934,
+   "Professionnelle souriante recevant un document à son bureau, devant un ordinateur portable"
+  ],
+  "mins": 10,
+  "pub": "2026-12-22"
  }
 ]

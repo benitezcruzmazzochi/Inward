@@ -17,7 +17,8 @@ TODAY = datetime.date.today().isoformat()
 
 CLUSTERS = [("embaucher", "Embaucher un salarié étranger"),
             ("passeport-talent", "Passeport Talent"),
-            ("vvt", "Visa vacances-travail")]
+            ("vvt", "Visa vacances-travail"),
+            ("visa-salarie", "Visa salarié")]
 IMG = {
  "equipe-multiculturelle-reunion-travail": (874, 1200, "Équipe multiculturelle en réunion de travail autour d'une table"),
  "equipe-internationale-bureau-adaptation-culturelle": (1400, 788, "Équipe internationale travaillant ensemble dans un bureau"),
@@ -27,6 +28,7 @@ IMG = {
  "visa-pvt-voyage": (800, 1066, "Voyageuse avec son sac à dos regardant le paysage"),
  "visa-pvt-sacre-coeur-montmartre": (800, 1066, "Rue de Montmartre avec le Sacré-Cœur au fond"),
  "passeport-talent-demande-depuis-etranger-dossier": (1400, 928, "Personne préparant son dossier de visa Passeport Talent depuis l'étranger, ordinateur portable et carnet de notes"),
+ "professionnelle-recoit-document-bureau": (1400, 934, "Professionnelle souriante recevant un document à son bureau, devant un ordinateur portable"),
  "consultante-inward-entretien-salarie-etranger": (1400, 933, "Consultante INWARD en entretien avec un salarié étranger autour d'une table"),
 }
 # Categorias del blog (definidas por la clienta, 26/11/2026). Son distintas de
@@ -50,6 +52,7 @@ CAT_DE = {  # url del articulo -> categorias (separadas por espacio)
  "ressources/visa-vacances-travail-france": "tourisme",
  "comment-faire-un-chengement-de-statut-apres-un-visa-vvt": "travail",
  "embaucher-salarie-vvt": "embaucher",
+ "ressources/visa-salarie-france-conditions-etapes-delais": "travail",
 }
 CAT_N = dict(CATS)
 # (archivo, cluster, rol, url, imagen, fecha de publicacion)
@@ -63,6 +66,7 @@ ARTS = [
  ("vvt/Pilar.docx", "vvt", "pilier", "ressources/visa-vacances-travail-france", "visa-pvt-voyage", "2026-11-25"),
  ("vvt/satelite 1.docx", "vvt", "satellite", "comment-faire-un-chengement-de-statut-apres-un-visa-vvt", "visa-pvt-sacre-coeur-montmartre", "2023-12-14"),
  ("vvt/Satellite 2.docx", "vvt", "satellite", "embaucher-salarie-vvt", "consultante-inward-entretien-salarie-etranger", "2023-12-14"),
+ ("Visa salarie/Pilier Visa salarie en France 2026.docx", "visa-salarie", "pilier", "ressources/visa-salarie-france-conditions-etapes-delais", "professionnelle-recoit-document-bureau", "2026-12-22"),
 ]
 URL_MAP = {  # URLs que aparecen en los textos -> pagina actual
  "limportance-de-ladaptation-culturelle-pour-les-travailleurs-etrangers": "adaptation-culturelle-travailleurs-etrangers",
@@ -93,6 +97,10 @@ def render(blocks, pre):
             out.append("    <%s>%s</%s>" % (t, link_fix(b["h"], pre), t))
         elif t == "ul":
             out.append("    <ul>\n%s\n    </ul>" % "\n".join("      <li>%s</li>" % link_fix(i, pre) for i in b["items"]))
+        elif t in ("ol", "check"):
+            tag = "ol" if t == "ol" else "ul"
+            out.append("    <%s%s>\n%s\n    </%s>" % (tag, "" if t == "ol" else ' style="list-style-type:\'☐  \'"',
+                "\n".join("      <li>%s</li>" % link_fix(i, pre) for i in b["items"]), tag))
         elif t == "box":
             inner = link_fix(b["h"], pre)
             if "<li>" in inner and "<ul>" not in inner:
@@ -149,6 +157,13 @@ for f, cl, role, url, img, pub in ARTS:
     sib = [x for x in ARTS if x[1] == cl and x[3] != url]
     rel = "\n".join('      <li><a href="%s%s/">%s</a>%s</li>' % (pre, x[3], html.escape(html.unescape(DATA[x[0]]["meta"]["h1"]).strip(), quote=False),
                     ' <span class="art-role">Guide complet</span>' if x[2] == "pilier" else "") for x in sib)
+    nav_cl = '''    <nav class="art-cluster" aria-label="Dans le même dossier">
+      <p class="art-cluster-t">Dans le même dossier : %s</p>
+      <ul>
+%s
+      </ul>
+    </nav>
+''' % (clname, rel) if sib else ""  # pilar sin satelites todavia: sin recuadro
     mod = TODAY
     graph = [
         {"@type": "BlogPosting", "@id": U + "#article", "headline": h1, "description": desc, "url": U,
@@ -187,15 +202,9 @@ for f, cl, role, url, img, pub in ARTS:
       <img src="%sassets/img/%s.webp" width="%d" height="%d" alt="%s" decoding="async">
     </figure>
 %s
-    <nav class="art-cluster" aria-label="Dans le même dossier">
-      <p class="art-cluster-t">Dans le même dossier : %s</p>
-      <ul>
-%s
-      </ul>
-    </nav>
-    <p class="art-back"><a href="%sressources/">&lsaquo; Tous les articles</a></p>
+%s    <p class="art-back"><a href="%sressources/">&lsaquo; Tous les articles</a></p>
   </div>
-</section>''' % (clname, role, pre or "./", pre, html.escape(h1, quote=False), clname, html.escape(h1, quote=False), html.escape(desc, quote=False), dates, mins, pre, img, w, h, alt, body, clname, rel, pre)
+</section>''' % (clname, role, pre or "./", pre, html.escape(h1, quote=False), clname, html.escape(h1, quote=False), html.escape(desc, quote=False), dates, mins, pre, img, w, h, alt, body, nav_cl, pre)
     shutil.rmtree(url, ignore_errors=True)
     write(url, html.escape(title, quote=True).replace("&#x27;", "'"), html.escape(desc, quote=True).replace("&#x27;", "'"), jsonld, page,
           '  <a href="#top" aria-label="Haut de page"><span></span></a>', ogtype="article")
@@ -246,7 +255,8 @@ open(p, "w", encoding="utf-8").write(s)
 p = "index.html"; s = open(p, encoding="utf-8").read()
 a0 = s.index('    <div class="arts">')
 arts = list(re.finditer(r'      <article class="art.*?</article>\n', s[a0:], re.S))
-piliers = [c for c in cards if c["role"] == "pilier"]
+HOME = ["embaucher", "passeport-talent", "vvt"]  # la rejilla de la home es de 3
+piliers = [c for c in cards if c["role"] == "pilier" and c["cl"] in HOME]
 s = s[:a0 + arts[0].start()] + "\n".join(card(c, i, "", cats=False) for i, c in enumerate(piliers)) + "\n" + s[a0 + arts[-1].end():]
 open(p, "w", encoding="utf-8").write(s)
 print(len(cards), "articulos;", [c["url"] for c in cards])

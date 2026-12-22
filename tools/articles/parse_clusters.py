@@ -36,11 +36,32 @@ def is_list(p):
     return (p._p.pPr is not None and p._p.pPr.numPr is not None) or p.text.strip().startswith("- ") \
         or p.style.name.startswith(("List Bullet", "List Number"))
 
+def is_ol(p):
+    """True si el parrafo es de una lista numerada (1. 2. 3.) de Word."""
+    if p._p.pPr is None or p._p.pPr.numPr is None or p._p.pPr.numPr.numId is None: return False
+    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    n, lv = p._p.pPr.numPr.numId.val, p._p.pPr.numPr.ilvl
+    lv = str(lv.val if lv is not None else 0)
+    num = p.part.numbering_part.element
+    for x in num.findall(W + "num"):
+        if x.get(W + "numId") == str(n):
+            aid = x.find(W + "abstractNumId").get(W + "val")
+            for ab in num.findall(W + "abstractNum"):
+                if ab.get(W + "abstractNumId") == aid:
+                    for l in ab.findall(W + "lvl"):
+                        if l.get(W + "ilvl") == lv:
+                            return l.find(W + "numFmt").get(W + "val") == "decimal"
+    return False
+
 STOP = re.compile(r"^(NOTES DE V[ÉE]RIFICATION|Notes de vérification|NOTAS|Éléments multim|ÉLÉMENTS MULTIM)", re.I)
 META_KEYS = {"TITRE SEO": "title", "SEO TITLE": "title", "META DESCRIPTION": "desc", "SLUG": "slug",
              "DATE DE PUBLICATION": "date", "TEMPS DE LECTURE": "read", "AUTEUR": "author"}
 
-def parse(path, start_marker=None):
+def parse(path, start_marker=None, fmt2=False):
+    """fmt2: formato de los Word desde diciembre de 2026. Listas numeradas como
+    <ol>, preguntas de la FAQ numeradas, casillas "☐" como checklist y
+    "À retenir :" en la misma linea como recuadro. Va por documento para no
+    cambiar los articulos ya publicados."""
     d = docx.Document(path)
     items = []
     for el in d.element.body.iterchildren():
@@ -124,7 +145,7 @@ def parse(path, start_marker=None):
                 mode = "body"
             continue
         if mode == "faq":
-            if txt.endswith("?") and not is_list(p):
+            if txt.endswith("?") and (fmt2 or not is_list(p)):
                 blocks[-1]["qa"].append([p_html(p), ""])
             elif blocks[-1]["qa"]:
                 q = blocks[-1]["qa"][-1]
@@ -143,6 +164,17 @@ def parse(path, start_marker=None):
             continue
         if re.match(r"^À retenir\s*\n", txt):  # recuadro escrito como "À retenir" + salto de linea + texto
             add({"t": "box", "title": "À retenir", "h": "<p>%s</p>" % re.sub(r"^(<strong>)?À retenir\s*(</strong>)?\s*:?\s*", "", p_html(p))}); continue
+        if fmt2 and re.match(r"^À retenir\s*:", txt):
+            h = re.sub(r"^(<strong>)?À retenir\s*(</strong>)?\s*:\s*(</strong>)?\s*", "", p_html(p))
+            add({"t": "box", "title": "À retenir", "h": "<p>%s</p>" % (h[:1].upper() + h[1:])}); continue
+        if fmt2 and (txt.startswith("☐") or is_ol(p)):
+            t = "check" if txt.startswith("☐") else "ol"
+            h = re.sub(r"^(<strong>)?☐\s*", r"\1", p_html(p))
+            if blocks and blocks[-1]["t"] == t:
+                blocks[-1]["items"].append(h)
+            else:
+                add({"t": t, "items": [h]})
+            continue
         if is_list(p):
             h = re.sub(r"^-\s*", "", p_html(p))
             if blocks and blocks[-1]["t"] == "ul":
@@ -195,11 +227,12 @@ DOCS = [
  ("vvt/Pilar.docx", None),
  ("vvt/satelite 1.docx", None),
  ("vvt/Satellite 2.docx", None),
+ ("Visa salarie/Pilier Visa salarie en France 2026.docx", None, True),
 ]
 if __name__ == "__main__":
     out = []
-    for f, sm in DOCS:
-        meta, blocks = parse(os.path.join(SRC, f), sm)
+    for f, sm, *o in DOCS:
+        meta, blocks = parse(os.path.join(SRC, f), sm, *o)
         out.append({"file": f, "meta": meta, "blocks": blocks})
         c = {}
         for b in blocks: c[b["t"]] = c.get(b["t"], 0) + 1

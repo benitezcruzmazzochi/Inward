@@ -59,6 +59,7 @@ PAGES = [
     {"dir": "ressources/passeport-talent-salarie-qualifie-carte-bleue-europeenne", "title": "Article : talent ou carte bleue", "fr_only": True},
     {"dir": "ressources/passeport-talent-depuis-etranger", "title": "Article : talent depuis l'étranger", "fr_only": True},
     {"dir": "ressources/visa-vacances-travail-france", "title": "Article : visa vacances-travail", "fr_only": True},
+    {"dir": "ressources/visa-salarie-france-conditions-etapes-delais", "title": "Article : visa salarié", "fr_only": True},
     {"dir": "mentions-legales", "title": "Mentions légales"},
     {"dir": "confidentialite", "title": "Politique de confidentialité"},
     {"dir": "cookies", "title": "Politique de cookies"},
