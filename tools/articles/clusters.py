@@ -235,7 +235,8 @@ def card(c, i, pre, cats=True):
       </article>''' % (i % 3 + 1, dc, pre, f, w, h, alt, kd, pre, c["url"], html.escape(c["h1"], quote=False), html.escape(c["desc"], quote=False), c["mins"])
 
 # /ressources/: categorias de la clienta (solo las que tienen articulos),
-# articulos ordenados por cluster (pilar primero)
+# articulos del mas reciente al mas antiguo (misma fecha: orden de ARTS)
+by_date = sorted(cards, key=lambda c: c["pub"], reverse=True)
 p = "ressources/index.html"; s = open(p, encoding="utf-8").read()
 def ncat(k): return sum(1 for c in cards if k in CAT_DE[c["url"]].split())
 USADAS = [(k, n) for k, n in CATS if ncat(k)]
@@ -246,11 +247,11 @@ spans = "\n".join('    <span class="cat-t" id="cat-%s"></span>' % k for k, _ in 
 s = re.sub(r'(    <span class="cat-t" id="cat-[^"]+"></span>\n)+', spans + "\n", s, count=1)
 a0 = s.index('      <p class="cats-empty">'); a0 = s.index("\n", a0) + 1
 b0 = s.index('    </div>\n  </div>\n</section>', a0)
-s = s[:a0] + "\n".join(card(c, i, "../") for i, c in enumerate(cards)) + "\n" + s[b0:]
-items = ",\n".join('      { "@type": "ListItem", "position": %d, "url": "%s/%s/", "name": %s }' % (i + 1, DOM, c["url"], json.dumps(c["h1"], ensure_ascii=False)) for i, c in enumerate(cards))
+s = s[:a0] + "\n".join(card(c, i, "../") for i, c in enumerate(by_date)) + "\n" + s[b0:]
+items = ",\n".join('      { "@type": "ListItem", "position": %d, "url": "%s/%s/", "name": %s }' % (i + 1, DOM, c["url"], json.dumps(c["h1"], ensure_ascii=False)) for i, c in enumerate(by_date))
 s = re.sub(r'("@type": "ItemList",.*?"numberOfItems": )\d+(,.*?"itemListElement": \[)\n.*?(\n\s*\])', lambda m: m.group(1) + str(len(cards)) + m.group(2) + "\n" + items + m.group(3), s, count=1, flags=re.S)
 s = re.sub(r'\n      \{ "@type": "ListItem", "position": 1, "url": "https://www\.inwardpro\.com/[^"]+" \}(?:,\n      \{ "@type": "ListItem", "position": \d+, "url": "https://www\.inwardpro\.com/[^"]+" \})*',
-           lambda m: "\n" + ",\n".join('      { "@type": "ListItem", "position": %d, "url": "%s/%s/" }' % (i + 1, DOM, c["url"]) for i, c in enumerate(cards)), s, count=1)
+           lambda m: "\n" + ",\n".join('      { "@type": "ListItem", "position": %d, "url": "%s/%s/" }' % (i + 1, DOM, c["url"]) for i, c in enumerate(by_date)), s, count=1)
 s = s.replace("<!-- Articulos migrados del sitio anterior (URL en la raiz). Generado con tools/articles. -->", "<!-- Articulos por cluster tematico. Generado con tools/articles/clusters.py. -->")
 open(p, "w", encoding="utf-8").write(s)
 
